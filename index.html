@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11 дүгээр цэцэрлэг | Танилцуулга</title>
+<meta name="description" content="11 дүгээр цэцэрлэгийн цахим танилцуулга">
+<style>
+:root {
+  --green:#27765f;
+  --dark:#173c32;
+  --cream:#f6f8f3;
+  --orange:#f2b56b;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:#263b34;
+  line-height:1.65;
+}
+header {
+  background:white;
+  position:sticky;top:0;z-index:10;
+  box-shadow:0 2px 15px #0000000c;
+}
+nav {
+  max-width:1150px;margin:auto;padding:15px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo {font-size:19px;font-weight:bold;color:var(--green)}
+nav a {text-decoration:none;color:#365047;margin-left:20px;font-size:14px}
+.hero {
+  background:linear-gradient(120deg,#174e3f,#398b70);
+  color:white;padding:90px 24px;
+  text-align:center;
+}
+.hero small {color:#d8eee2;letter-spacing:3px}
+.hero h1 {font-size:clamp(32px,6vw,56px);margin:16px 0}
+.hero p {max-width:650px;margin:auto;color:#e7f4ed}
+.btn {
+  display:inline-block;background:var(--orange);
+  color:#263b34;padding:12px 24px;
+  border-radius:30px;text-decoration:none;
+  margin-top:25px;font-weight:bold;
+}
+section {max-width:1150px;margin:auto;padding:65px 22px}
+.heading {text-align:center;margin-bottom:35px}
+.heading h2 {font-size:30px;color:var(--dark)}
+.heading p {color:#718078}
+.about {
+  display:grid;grid-template-columns:1fr 1fr;gap:35px;
+  align-items:center;
+}
+.about-card {
+  background:white;padding:30px;border-radius:20px;
+  box-shadow:0 8px 30px #183d3010;
+}
+.about-card h3 {color:var(--green);margin-bottom:12px}
+.stats {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-top:25px;
+}
+.stat {
+  background:#e8f2eb;border-radius:15px;padding:20px;
+  text-align:center;
+}
+.stat strong {font-size:25px;color:var(--green);display:block}
+.grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.card {
+  background:white;border-radius:18px;overflow:hidden;
+  box-shadow:0 6px 25px #0000000c;
+  transition:.25s;
+}
+.card:hover {transform:translateY(-5px)}
+.card img {
+  width:100%;height:190px;object-fit:cover;
+  background:#e8eee9;
+}
+.card-content {padding:20px}
+.card h3 {color:var(--dark);margin-bottom:5px}
+.card p {font-size:14px;color:#718078}
+.tag {
+  display:inline-block;background:#e6f2eb;color:var(--green);
+  padding:4px 11px;border-radius:20px;font-size:12px;margin-bottom:10px;
+}
+.profile {
+  display:flex;align-items:center;gap:18px;
+  background:white;padding:18px;border-radius:16px;
+  margin-bottom:14px;
+}
+.profile img {
+  width:85px;height:85px;border-radius:50%;object-fit:cover;
+  background:#e8eee9;
+}
+.profile h3 {font-size:17px}
+.profile p {font-size:14px;color:#718078}
+.contact {
+  background:#e8f2eb;border-radius:20px;padding:35px;text-align:center;
+}
+footer {
+  background:var(--dark);color:white;text-align:center;
+  padding:25px;font-size:13px;
+}
+@media(max-width:750px) {
+  nav {flex-direction:column;gap:10px}
+  nav a {margin:0 7px;font-size:12px}
+  .about,.grid {grid-template-columns:1fr}
+  .stats {grid-template-columns:1fr 1fr}
+  section {padding:45px 18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">🌿 11 ДҮГЭЭР ЦЭЦЭРЛЭГ</div>
+<div>
+<a href="#about">Бидний тухай</a>
+<a href="#groups">Бүлгүүд</a>
+<a href="#staff">Багш нар</a>
+<a href="#contact">Холбоо барих</a>
+</div>
+</nav>
+</header>
+
+<div class="hero">
+<small>ТАВТАЙ МОРИЛНО УУ</small>
+<h1>Хүүхэд бүрийн инээд<br>Бидний аз жаргал</h1>
+<p>
+Хүүхэд бүрийг хайрлан хамгаалж, хөгжүүлэн төлөвшүүлэх
+эрхэм зорилготой 11 дүгээр цэцэрлэгийн цахим танилцуулга.
+</p>
+<a class="btn" href="#about">Бидэнтэй танилцах →</a>
+</div>
+
+<section id="about">
+<div class="heading">
+<h2>Бидний тухай</h2>
+<p>Манай цэцэрлэгийн танилцуулга</p>
+</div>
+<div class="about">
+<div class="about-card">
+<h3>11 дүгээр цэцэрлэг</h3>
+<p>
+Манай хамт олон хүүхэд бүрийн авьяас чадвар,
+бие бялдар, оюун ухаан, нийгэмшихүй болон
+сэтгэл хөдлөлийн хөгжлийг дэмжсэн ээлтэй,
+аюулгүй орчныг бүрдүүлэн ажиллаж байна.
+</p>
+</div>
+<div class="about-card">
+<h3>Бидний эрхэм зорилго</h3>
+<p>
+Хүүхэд бүрийн онцлог, хэрэгцээг хүндэтгэн,
+хайр халамжид суурилсан сургалт, үйл ажиллагаагаар
+дамжуулан бие даасан, бүтээлч, зөв дадалтай
+иргэнийг төлөвшүүлэх.
+</p>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><strong>11</strong>дүгээр цэцэрлэг</div>
+<div class="stat"><strong>∞</strong>Хайр, халамж</div>
+<div class="stat"><strong>100%</strong>Хөгжлийн төлөө</div>
+</div>
+</section>
+
+<section id="groups">
+<div class="heading">
+<h2>Манай бүлгүүд</h2>
+<p>Бүлэг бүр өөрийн өнгө төрх, онцлогтой</p>
+</div>
+<div class="grid">
+<div class="card">
+<img src="images/group1.jpg" alt="Бүлгийн зураг">
+<div class="card-content">
+<span class="tag">Бүлгийн танилцуулга</span>
+<h3>Бэлтгэл А бүлэг</h3>
+<p>Багш, туслах багш, хүүхдүүдийн танилцуулга</p>
+</div>
+</div>
+<div class="card">
+<img src="images/group2.jpg" alt="Бүлгийн зураг">
+<div class="card-content">
+<span class="tag">Бүлгийн танилцуулга</span>
+<h3>Бэлтгэл Б бүлэг</h3>
+<p>Багш, туслах багш, хүүхдүүдийн танилцуулга</p>
+</div>
+</div>
+<div class="card">
+<img src="images/group3.jpg" alt="Бүлгийн зураг">
+<div class="card-content">
+<span class="tag">Бүлгийн танилцуулга</span>
+<h3>Ахлах бүлэг</h3>
+<p>Багш, туслах багш, хүүхдүүдийн танилцуулга</p>
+</div>
+</div>
+<div class="card">
+<img src="images/group4.jpg" alt="Бүлгийн зураг">
+<div class="card-content">
+<span class="tag">Бүлгийн танилцуулга</span>
+<h3>Хөгжмийн анги</h3>
+<p>Багш, туслах багш, хүүхдүүдийн танилцуулга</p>
+</div>
+</div>
+<div class="card">
+<img src="images/group5.jpg" alt="Бүлгийн зураг">
+<div class="card-content">
+<span class="tag">Бүлгийн танилцуулга</span>
+<h3>Дунд бүлэг</h3>
+<p>Бүлгийн мэдээллийг энд оруулна</p>
+</div>
+</div>
+<div class="card">
+<img src="images/group6.jpg" alt="Бүлгийн зураг">
+<div class="card-content">
+<span class="tag">Бүлгийн танилцуулга</span>
+<h3>Бага бүлэг</h3>
+<p>Бүлгийн мэдээллийг энд оруулна</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="staff">
+<div class="heading">
+<h2>Манай хамт олон</h2>
+<p>Хүүхэд бүрийн төлөө сэтгэл зүрхээ зориулдаг хамт олон</p>
+</div>
+<div class="profile">
+<img src="images/director.jpg" alt="Захирлын зураг">
+<div>
+<h3>Цэцэрлэгийн эрхлэгч</h3>
+<p>Нэр, товч танилцуулгыг энд оруулна</p>
+</div>
+</div>
+<div class="profile">
+<img src="images/doctor.jpg" alt="Эмчийн зураг">
+<div>
+<h3>Цэцэрлэгийн эмч</h3>
+<p>Нэр, товч танилцуулгыг энд оруулна</p>
+</div>
+</div>
+<div class="profile">
+<img src="images/staff.jpg" alt="Ажилчдын зураг">
+<div>
+<h3>Багш, ажилчид</h3>
+<p>Манай хамт олны танилцуулга</p>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="contact">
+<h2>Бидэнтэй холбогдох</h2>
+<p>11 дүгээр цэцэрлэг</p>
+<p>Дорноговь аймаг, Сайншанд сум</p>
+<p>Утас: Энд утасны дугаар оруулна</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 11 дүгээр цэцэрлэг. Бүх эрх хуулиар хамгаалагдсан.</p>
+<p>Хүүхэд бүрийн төлөө хамтдаа 🌿</p>
+</footer>
+
+</body>
+</html>
