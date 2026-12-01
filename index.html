@@ -3,272 +3,273 @@
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>11 дүгээр цэцэрлэг | Танилцуулга</title>
-<meta name="description" content="11 дүгээр цэцэрлэгийн цахим танилцуулга">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ургах наран | 11 дүгээр цэцэрлэг</title>
+<meta name="description" content="Ургах наран 11 дүгээр цэцэрлэгийн цахим танилцуулга">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --green:#27765f;
-  --dark:#173c32;
-  --cream:#f6f8f3;
-  --orange:#f2b56b;
+:root{
+  --bg:#f4f6f9;--surface:#fff;--ink:#1b2733;--muted:#5b6875;--line:#dfe4ea;
+  --navy:#17304f;--side:#17304f;--gold:#e0a526;--gold-soft:#fbf1d6;--blue-soft:#e4ecf5;
+  --head:"Comfortaa","Trebuchet MS",Arial,sans-serif;--body:"Nunito","Segoe UI",Arial,sans-serif;
 }
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
-body {
-  font-family:Arial,sans-serif;
-  background:var(--cream);
-  color:#263b34;
-  line-height:1.65;
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.layout{display:grid;grid-template-columns:276px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);color:#fff;padding:26px 16px;display:flex;flex-direction:column}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;padding:0 8px 22px;border-bottom:1px solid #ffffff22;margin-bottom:18px}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{display:block;font-family:var(--head);font-size:18px;line-height:1.2}
+.brand small{color:#ffffffaa;font-size:13px}
+.side nav{display:grid;gap:3px}
+.side a.i,.side button.i{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font:700 15px var(--body);color:#ffffffdd;text-decoration:none;background:none;border:0;border-radius:10px;padding:11px 14px;cursor:pointer}
+.side a.i:hover,.side button.i:hover{background:#ffffff14}
+.side .on{background:var(--gold);color:#17304f}
+.side button.on{background:#ffffff1f;color:#fff}
+.sub{display:none;margin:2px 0 6px 14px;padding-left:10px;border-left:2px solid #ffffff2a}
+.sub.open{display:grid}
+.sub a{font:600 14px var(--body);color:#ffffffc4;text-decoration:none;padding:8px 12px;border-radius:8px}
+.sub a:hover{background:#ffffff14}
+.sub a.on{background:var(--gold);color:#17304f}
+.arr{transition:.2s;font-size:12px}
+button[aria-expanded="true"] .arr{transform:rotate(90deg)}
+.side .foot{margin-top:auto;padding:18px 8px 0;font-size:12.5px;color:#ffffff88}
+.topbar{display:none}
+.scrim{display:none}
+main{min-width:0}
+.wrap{max-width:980px;margin:auto;padding:48px 34px 40px;min-height:78vh}
+.head{margin-bottom:26px;padding-bottom:16px;border-bottom:3px solid var(--gold);max-width:max-content;min-width:200px}
+.head h1,.head h2{font-family:var(--head);font-size:clamp(24px,3.6vw,34px);line-height:1.25;color:var(--navy)}
+.head p{color:var(--muted);margin-top:4px}
+.crumb{display:inline-block;margin-bottom:14px;color:var(--navy);font-weight:700;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:10px 0 44px}
+.eyebrow{font-weight:800;letter-spacing:.16em;font-size:13px;color:var(--gold)}
+.hero h1{font-family:var(--head);font-size:clamp(28px,4.4vw,46px);line-height:1.22;color:var(--navy);margin:10px 0 16px}
+.hero p{color:var(--muted);max-width:32em}
+.hero svg{width:100%;height:auto}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cards.two{grid-template-columns:1fr 1fr}
+.card{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:22px}
+a.card:hover{border-color:var(--navy);box-shadow:0 8px 22px #0000000f}
+.card h3{font-family:var(--head);font-size:18px;color:var(--navy);margin-bottom:6px}
+.card p,.card small{color:var(--muted);font-size:15px}
+.more{display:block;margin-top:10px;font-weight:700;color:var(--navy);font-size:14px}
+.ph{position:relative;overflow:hidden;display:grid;place-content:center;text-align:center;gap:2px;color:var(--muted);font:600 13px var(--body);background:repeating-linear-gradient(135deg,var(--blue-soft) 0 12px,transparent 12px 24px),var(--surface)}
+.ph i{font-style:normal;font-size:26px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.group{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.group:hover{border-color:var(--navy)}
+.group .ph{height:170px}
+.gc{padding:16px 18px 20px;border-top:4px solid var(--gold)}
+.gc h3{font-family:var(--head);font-size:16px;color:var(--navy)}
+.gc p{color:var(--muted);font-size:14px}
+.detail{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+.detail .ph{height:360px;border-radius:12px}
+.info{display:grid;gap:10px}
+.info div{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:12px 16px}
+.info small{display:block;color:var(--muted);font-size:13px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.gallery .ph{height:160px;border-radius:10px}
+.person{display:flex;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.person .ph{width:96px;height:96px;border-radius:50%;flex:none}
+.person small{color:var(--gold);font-weight:800;letter-spacing:.06em;font-size:12.5px;text-transform:uppercase}
+.person h3{font-family:var(--head);font-size:17px;color:var(--navy)}
+.person p{color:var(--muted);font-size:15px}
+.contact{background:var(--navy);color:#fff;border-radius:14px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contact h2{font-family:var(--head);font-size:26px;line-height:1.25}
+.contact dl{display:grid;gap:12px}
+.contact dt{font-size:13px;opacity:.7}
+.contact dd{font-weight:700}
+.contact a{color:var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 22px 30px}
+@media(max-width:900px){
+.layout{grid-template-columns:1fr}
+.topbar{display:flex;position:sticky;top:0;z-index:40;align-items:center;justify-content:space-between;background:var(--side);color:#fff;padding:10px 16px}
+.topbar b{font-family:var(--head);font-size:16px}
+.topbar button{font:700 14px var(--body);background:#ffffff1f;color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer}
+.side{position:fixed;z-index:70;top:0;bottom:0;left:0;width:290px;max-width:86vw;height:auto;transform:translateX(-105%);transition:.25s}
+.side.open{transform:none}
+.scrim.open{display:block;position:fixed;inset:0;z-index:65;background:#0007}
+.wrap{padding:30px 18px 24px}
+.hero,.detail,.contact{grid-template-columns:1fr}
+.cards,.groups{grid-template-columns:1fr 1fr}
+.detail .ph{height:260px}
 }
-header {
-  background:white;
-  position:sticky;top:0;z-index:10;
-  box-shadow:0 2px 15px #0000000c;
+@media(max-width:560px){
+body{font-size:16px}
+.cards,.cards.two,.groups,.gallery{grid-template-columns:1fr}
+.person{flex-direction:column;text-align:center}
+.contact{padding:26px 20px}
 }
-nav {
-  max-width:1150px;margin:auto;padding:15px 22px;
-  display:flex;align-items:center;justify-content:space-between;
-}
-.logo {font-size:19px;font-weight:bold;color:var(--green)}
-nav a {text-decoration:none;color:#365047;margin-left:20px;font-size:14px}
-.hero {
-  background:linear-gradient(120deg,#174e3f,#398b70);
-  color:white;padding:90px 24px;
-  text-align:center;
-}
-.hero small {color:#d8eee2;letter-spacing:3px}
-.hero h1 {font-size:clamp(32px,6vw,56px);margin:16px 0}
-.hero p {max-width:650px;margin:auto;color:#e7f4ed}
-.btn {
-  display:inline-block;background:var(--orange);
-  color:#263b34;padding:12px 24px;
-  border-radius:30px;text-decoration:none;
-  margin-top:25px;font-weight:bold;
-}
-section {max-width:1150px;margin:auto;padding:65px 22px}
-.heading {text-align:center;margin-bottom:35px}
-.heading h2 {font-size:30px;color:var(--dark)}
-.heading p {color:#718078}
-.about {
-  display:grid;grid-template-columns:1fr 1fr;gap:35px;
-  align-items:center;
-}
-.about-card {
-  background:white;padding:30px;border-radius:20px;
-  box-shadow:0 8px 30px #183d3010;
-}
-.about-card h3 {color:var(--green);margin-bottom:12px}
-.stats {
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:15px;margin-top:25px;
-}
-.stat {
-  background:#e8f2eb;border-radius:15px;padding:20px;
-  text-align:center;
-}
-.stat strong {font-size:25px;color:var(--green);display:block}
-.grid {
-  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
-}
-.card {
-  background:white;border-radius:18px;overflow:hidden;
-  box-shadow:0 6px 25px #0000000c;
-  transition:.25s;
-}
-.card:hover {transform:translateY(-5px)}
-.card img {
-  width:100%;height:190px;object-fit:cover;
-  background:#e8eee9;
-}
-.card-content {padding:20px}
-.card h3 {color:var(--dark);margin-bottom:5px}
-.card p {font-size:14px;color:#718078}
-.tag {
-  display:inline-block;background:#e6f2eb;color:var(--green);
-  padding:4px 11px;border-radius:20px;font-size:12px;margin-bottom:10px;
-}
-.profile {
-  display:flex;align-items:center;gap:18px;
-  background:white;padding:18px;border-radius:16px;
-  margin-bottom:14px;
-}
-.profile img {
-  width:85px;height:85px;border-radius:50%;object-fit:cover;
-  background:#e8eee9;
-}
-.profile h3 {font-size:17px}
-.profile p {font-size:14px;color:#718078}
-.contact {
-  background:#e8f2eb;border-radius:20px;padding:35px;text-align:center;
-}
-footer {
-  background:var(--dark);color:white;text-align:center;
-  padding:25px;font-size:13px;
-}
-@media(max-width:750px) {
-  nav {flex-direction:column;gap:10px}
-  nav a {margin:0 7px;font-size:12px}
-  .about,.grid {grid-template-columns:1fr}
-  .stats {grid-template-columns:1fr 1fr}
-  section {padding:45px 18px}
-}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
 </style>
 </head>
 <body>
-
-<header>
-<nav>
-<div class="logo">🌿 11 ДҮГЭЭР ЦЭЦЭРЛЭГ</div>
-<div>
-<a href="#about">Бидний тухай</a>
-<a href="#groups">Бүлгүүд</a>
-<a href="#staff">Багш нар</a>
-<a href="#contact">Холбоо барих</a>
-</div>
-</nav>
-</header>
-
-<div class="hero">
-<small>ТАВТАЙ МОРИЛНО УУ</small>
-<h1>Хүүхэд бүрийн инээд<br>Бидний аз жаргал</h1>
-<p>
-Хүүхэд бүрийг хайрлан хамгаалж, хөгжүүлэн төлөвшүүлэх
-эрхэм зорилготой 11 дүгээр цэцэрлэгийн цахим танилцуулга.
-</p>
-<a class="btn" href="#about">Бидэнтэй танилцах →</a>
+<div class="layout">
+<div class="topbar"><b>Ургах наран</b><button id="mb" aria-expanded="false">☰ Цэс</button></div>
+<div class="scrim" id="scrim"></div>
+<aside class="side" id="side">
+<a class="brand" href="#home">
+<svg viewBox="0 0 44 44" aria-hidden="true"><g stroke="#e0a526" stroke-width="3" stroke-linecap="round"><path d="M22 4v5M8 10l3.5 3.5M36 10l-3.5 3.5M3 24h5M36 24h5"/></g><path d="M11 30a11 11 0 0 1 22 0z" fill="#e0a526"/><path d="M4 33h36" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+<span><b>Ургах наран</b><small>11 дүгээр цэцэрлэг</small></span>
+</a>
+<nav id="nav"></nav>
+<div class="foot">Дорноговь аймаг, Сайншанд сум</div>
+</aside>
+<main>
+<div class="wrap" id="app"></div>
+<footer><p>© 2026 Ургах наран 11 дүгээр цэцэрлэг. Бүх эрх хуулиар хамгаалагдсан.</p></footer>
+</main>
 </div>
 
-<section id="about">
-<div class="heading">
-<h2>Бидний тухай</h2>
-<p>Манай цэцэрлэгийн танилцуулга</p>
-</div>
-<div class="about">
-<div class="about-card">
-<h3>11 дүгээр цэцэрлэг</h3>
-<p>
-Манай хамт олон хүүхэд бүрийн авьяас чадвар,
-бие бялдар, оюун ухаан, нийгэмшихүй болон
-сэтгэл хөдлөлийн хөгжлийг дэмжсэн ээлтэй,
-аюулгүй орчныг бүрдүүлэн ажиллаж байна.
-</p>
-</div>
-<div class="about-card">
-<h3>Бидний эрхэм зорилго</h3>
-<p>
-Хүүхэд бүрийн онцлог, хэрэгцээг хүндэтгэн,
-хайр халамжид суурилсан сургалт, үйл ажиллагаагаар
-дамжуулан бие даасан, бүтээлч, зөв дадалтай
-иргэнийг төлөвшүүлэх.
-</p>
-</div>
-</div>
-<div class="stats">
-<div class="stat"><strong>11</strong>дүгээр цэцэрлэг</div>
-<div class="stat"><strong>∞</strong>Хайр, халамж</div>
-<div class="stat"><strong>100%</strong>Хөгжлийн төлөө</div>
-</div>
-</section>
+<script>
+/* ЭНЭ ХЭСЭГТ ЦЭЦЭРЛЭГИЙН МЭДЭЭЛЛИЙГ ӨӨРЧИЛНӨ */
+var SITE = {
+name: "Ургах наран",
+address: "Дорноговь аймаг, Сайншанд сум",
+phone: "96462685",
+facebook: "https://www.facebook.com/Urgahnaran11tsetserleg/about"
+};
 
-<section id="groups">
-<div class="heading">
-<h2>Манай бүлгүүд</h2>
-<p>Бүлэг бүр өөрийн өнгө төрх, онцлогтой</p>
-</div>
-<div class="grid">
-<div class="card">
-<img src="images/group1.jpg" alt="Бүлгийн зураг">
-<div class="card-content">
-<span class="tag">Бүлгийн танилцуулга</span>
-<h3>Бэлтгэл А бүлэг</h3>
-<p>Багш, туслах багш, хүүхдүүдийн танилцуулга</p>
-</div>
-</div>
-<div class="card">
-<img src="images/group2.jpg" alt="Бүлгийн зураг">
-<div class="card-content">
-<span class="tag">Бүлгийн танилцуулга</span>
-<h3>Бэлтгэл Б бүлэг</h3>
-<p>Багш, туслах багш, хүүхдүүдийн танилцуулга</p>
-</div>
-</div>
-<div class="card">
-<img src="images/group3.jpg" alt="Бүлгийн зураг">
-<div class="card-content">
-<span class="tag">Бүлгийн танилцуулга</span>
-<h3>Ахлах бүлэг</h3>
-<p>Багш, туслах багш, хүүхдүүдийн танилцуулга</p>
-</div>
-</div>
-<div class="card">
-<img src="images/group4.jpg" alt="Бүлгийн зураг">
-<div class="card-content">
-<span class="tag">Бүлгийн танилцуулга</span>
-<h3>Хөгжмийн анги</h3>
-<p>Багш, туслах багш, хүүхдүүдийн танилцуулга</p>
-</div>
-</div>
-<div class="card">
-<img src="images/group5.jpg" alt="Бүлгийн зураг">
-<div class="card-content">
-<span class="tag">Бүлгийн танилцуулга</span>
-<h3>Дунд бүлэг</h3>
-<p>Бүлгийн мэдээллийг энд оруулна</p>
-</div>
-</div>
-<div class="card">
-<img src="images/group6.jpg" alt="Бүлгийн зураг">
-<div class="card-content">
-<span class="tag">Бүлгийн танилцуулга</span>
-<h3>Бага бүлэг</h3>
-<p>Бүлгийн мэдээллийг энд оруулна</p>
-</div>
-</div>
-</div>
-</section>
+/* БҮЛГҮҮД */
+var GROUPS = [
+{id:"group-a",name:"Бэлтгэл А бүлэг",teacher:"Багшийн нэр",helper:"Туслах багшийн нэр",kids:"—",text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
+{id:"group-b",name:"Бэлтгэл Б бүлэг",teacher:"Багшийн нэр",helper:"Туслах багшийн нэр",kids:"—",text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
+{id:"group-senior",name:"Ахлах бүлэг",teacher:"Багшийн нэр",helper:"Туслах багшийн нэр",kids:"—",text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
+{id:"group-middle",name:"Дунд бүлэг",teacher:"Багшийн нэр",helper:"Туслах багшийн нэр",kids:"—",text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
+{id:"group-small",name:"Бага бүлэг",teacher:"Багшийн нэр",helper:"Туслах багшийн нэр",kids:"—",text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
+{id:"group-temuulel",name:"Тэмүүлэл бүлэг",teacher:"Багшийн нэр",helper:"Туслах багшийн нэр",kids:"—",text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
+{id:"group-music",name:"Хөгжмийн анги",teacher:"Багшийн нэр",helper:"",kids:"—",text:"Ангийн товч танилцуулгыг энд бичнэ."}
+];
 
-<section id="staff">
-<div class="heading">
-<h2>Манай хамт олон</h2>
-<p>Хүүхэд бүрийн төлөө сэтгэл зүрхээ зориулдаг хамт олон</p>
-</div>
-<div class="profile">
-<img src="images/director.jpg" alt="Захирлын зураг">
-<div>
-<h3>Цэцэрлэгийн эрхлэгч</h3>
-<p>Нэр, товч танилцуулгыг энд оруулна</p>
-</div>
-</div>
-<div class="profile">
-<img src="images/doctor.jpg" alt="Эмчийн зураг">
-<div>
-<h3>Цэцэрлэгийн эмч</h3>
-<p>Нэр, товч танилцуулгыг энд оруулна</p>
-</div>
-</div>
-<div class="profile">
-<img src="images/staff.jpg" alt="Ажилчдын зураг">
-<div>
-<h3>Багш, ажилчид</h3>
-<p>Манай хамт олны танилцуулга</p>
-</div>
-</div>
-</section>
+/* АЖИЛЧИД */
+var WORKERS = [
+{role:"Эрхлэгч",name:"Овог нэр",text:"Товч танилцуулгыг энд оруулна",img:"images/director.jpg"},
+{role:"Аргазүйч",name:"Овог нэр",text:"Товч танилцуулгыг энд оруулна",img:"images/methodist.jpg"},
+{role:"Эмч",name:"Овог нэр",text:"Товч танилцуулгыг энд оруулна",img:"images/doctor.jpg"},
+{role:"Сэтгэл зүйч",name:"Овог нэр",text:"Товч танилцуулгыг энд оруулна",img:"images/psychologist.jpg"},
+{role:"Тогооч",name:"Овог нэр",text:"Товч танилцуулгыг энд оруулна",img:"images/cook.jpg"},
+{role:"Угаагч",name:"Овог нэр",text:"Товч танилцуулгыг энд оруулна",img:"images/laundry.jpg"},
+{role:"Жижүүр",name:"Овог нэр",text:"Товч танилцуулгыг энд оруулна",img:"images/guard.jpg"}
+];
 
-<section id="contact">
-<div class="contact">
-<h2>Бидэнтэй холбогдох</h2>
-<p>11 дүгээр цэцэрлэг</p>
-<p>Дорноговь аймаг, Сайншанд сум</p>
-<p>Утас: Энд утасны дугаар оруулна</p>
-</div>
-</section>
+var app = document.getElementById("app");
 
-<footer>
-<p>© 2026 11 дүгээр цэцэрлэг. Бүх эрх хуулиар хамгаалагдсан.</p>
-<p>Хүүхэд бүрийн төлөө хамтдаа 🌿</p>
-</footer>
+function ph(src,label){
+return '<div class="ph"><i>📷</i><span>'+label+'</span><img src="'+src+'" alt="'+label+'" loading="lazy" onerror="this.remove()"></div>';
+}
 
+function head(t,s){
+return '<div class="head"><h1>'+t+'</h1>'+(s?'<p>'+s+'</p>':'')+'</div>';
+}
+
+var SUN = '<svg viewBox="0 0 400 300" role="img" aria-label="Ургаж буй наран"><rect width="400" height="300" rx="18" fill="var(--gold-soft)"/><g stroke="#e0a526" stroke-width="6" stroke-linecap="round"><path d="M293.6 173.5L323.1 168.3M277.8 135.5L302.4 118.2M247.5 107.7L262.5 81.8M208.3 95.4L210.9 65.5M167.5 100.7L157.2 72.5M132.8 122.8L111.6 101.6M110.7 157.5L82.5 147.3"/></g><circle cx="200" cy="190" r="70" fill="#e0a526"/><path d="M0 232Q110 192 215 226T400 214V300H0z" fill="#2c5282"/><path d="M0 262Q120 232 230 258T400 248V300H0z" fill="#17304f"/></svg>';
+
+var pages = {
+home:function(){
+return '<div class="hero"><div><div class="eyebrow">11 ДҮГЭЭР ЦЭЦЭРЛЭГ</div><h1>«'+SITE.name+'» цэцэрлэгийн хуудсанд тавтай морил</h1><p>Хүүхэд бүрийг хайрлан хамгаалж, хөгжүүлэн төлөвшүүлэх эрхэм зорилготой манай цэцэрлэгийн цахим танилцуулгатай танилцана уу.</p></div>'+SUN+'</div>';
+},
+about:function(){
+return head("Бидний тухай","Манай цэцэрлэгийн танилцуулга")+'<div class="cards two"><div class="card"><h3>'+SITE.name+' цэцэрлэг</h3><p>Манай хамт олон хүүхэд бүрийн авьяас чадвар, бие бялдар, оюун ухаан, нийгэмшихүй болон сэтгэл хөдлөлийн хөгжлийг дэмжсэн ээлтэй, аюулгүй орчныг бүрдүүлэн ажиллаж байна.</p></div><div class="card"><h3>Бидний эрхэм зорилго</h3><p>Хүүхэд бүрийн онцлог, хэрэгцээг хүндэтгэн, хайр халамжид суурилсан сургалт, үйл ажиллагаагаар дамжуулан бие даасан, бүтээлч, зөв дадалтай иргэнийг төлөвшүүлэх.</p></div></div>';
+},
+groups:function(){
+var h=head("Манай бүлгүүд","Бүлэг бүр өөрийн онцлогтой")+'<div class="groups">';
+GROUPS.forEach(function(g){
+h+='<a class="group" href="#'+g.id+'">'+ph("images/"+g.id+".jpg","Бүлгийн зураг")+'<div class="gc"><h3>'+g.name+'</h3><p>Дэлгэрэнгүй үзэх</p></div></a>';
+});
+return h+'</div>';
+},
+group:function(g){
+var info='<div><small>Багш</small><b>'+g.teacher+'</b></div>';
+if(g.helper)info+='<div><small>Туслах багш</small><b>'+g.helper+'</b></div>';
+info+='<div><small>Хүүхдийн тоо</small><b>'+g.kids+'</b></div><div><small>Бүлгийн тухай</small>'+g.text+'</div>';
+var gal='';
+for(var i=1;i<=3;i++)gal+=ph("images/"+g.id+"-"+i+".jpg","Зураг "+i);
+return '<a class="crumb" href="#groups">← Бүх бүлэг</a>'+head(g.name,"")+'<div class="detail">'+ph("images/"+g.id+".jpg","Бүлгийн зураг")+'<div class="info">'+info+'</div></div><div class="gallery">'+gal+'</div>';
+},
+staff:function(){
+return head("Хамт олон","Хүүхэд бүрийн төлөө сэтгэл зүрхээ зориулдаг хамт олон")+'<div class="cards two"><a class="card" href="#teachers"><h3>Багш нар</h3><p>Бүлэг, ангийн багш, туслах багш нар</p><span class="more">Үзэх →</span></a><a class="card" href="#workers"><h3>Ажилчид</h3><p>Эрхлэгч, аргазүйч, эмч, сэтгэл зүйч болон бусад</p><span class="more">Үзэх →</span></a></div>';
+},
+teachers:function(){
+var h='<a class="crumb" href="#staff">← Хамт олон</a>'+head("Багш нар","Бүлэг, ангийн багш нар");
+GROUPS.forEach(function(g){
+var key=g.id.replace("group-","");
+h+='<div class="person">'+ph("images/teacher-"+key+".jpg","Зураг")+'<div><small>'+g.name+'</small><h3>'+g.teacher+'</h3><p>'+(g.helper?'Туслах багш: '+g.helper:'')+'</p></div></div>';
+});
+return h;
+},
+workers:function(){
+var h='<a class="crumb" href="#staff">← Хамт олон</a>'+head("Ажилчид","Манай цэцэрлэгийн ажилчид");
+WORKERS.forEach(function(p){
+h+='<div class="person">'+ph(p.img,"Зураг")+'<div><small>'+p.role+'</small><h3>'+p.name+'</h3><p>'+p.text+'</p></div></div>';
+});
+return h;
+},
+contact:function(){
+return head("Холбоо барих","")+'<div class="contact"><div><h2>Бидэнтэй холбогдоорой</h2><p style="margin-top:10px;opacity:.9">Хүүхдээ манай цэцэрлэгт бүртгүүлэх болон бусад асуултаар хандана уу.</p></div><dl><div><dt>Хаяг</dt><dd>'+SITE.address+'</dd></div><div><dt>Утас</dt><dd>'+SITE.phone+'</dd></div>'+(SITE.facebook?'<div><dt>Facebook</dt><dd><a href="'+SITE.facebook+'">Хуудас руу очих</a></dd></div>':'')+'</dl></div>';
+}
+};
+
+var T={home:"Нүүр",about:"Бидний тухай",groups:"Бүлгүүд",staff:"Хамт олон",teachers:"Багш нар",workers:"Ажилчид",contact:"Холбоо барих"};
+
+var SECTIONS=[
+{id:"s-groups",label:"Бүлгүүд",items:[["groups","Бүх бүлэг"]].concat(GROUPS.map(function(g){return [g.id,g.name];}))},
+{id:"s-staff",label:"Хамт олон",items:[["staff","Хамт олны тухай"],["teachers","Багш нар"],["workers","Ажилчид"]]}
+];
+
+function buildNav(){
+var h='<a class="i" data-p="home" href="#home">Нүүр</a><a class="i" data-p="about" href="#about">Бидний тухай</a>';
+SECTIONS.forEach(function(s){
+h+='<button class="i" data-s="'+s.id+'" aria-expanded="false">'+s.label+'<span class="arr">▶</span></button><div class="sub" id="'+s.id+'">'+s.items.map(function(it){return '<a data-p="'+it[0]+'" href="#'+it[0]+'">'+it[1]+'</a>';}).join("")+'</div>';
+});
+h+='<a class="i" data-p="contact" href="#contact">Холбоо барих</a>';
+document.getElementById("nav").innerHTML=h;
+document.querySelectorAll("button[data-s]").forEach(function(b){
+b.onclick=function(){
+var el=document.getElementById(b.dataset.s);
+var o=el.classList.toggle("open");
+b.setAttribute("aria-expanded",o);
+};
+});
+}
+buildNav();
+
+var side=document.getElementById("side");
+var scrim=document.getElementById("scrim");
+var mb=document.getElementById("mb");
+
+function drawer(open){
+side.classList.toggle("open",open);
+scrim.classList.toggle("open",open);
+mb.setAttribute("aria-expanded",open);
+}
+mb.onclick=function(){drawer(!side.classList.contains("open"));};
+scrim.onclick=function(){drawer(false);};
+
+function route(){
+var id=location.hash.slice(1)||"home",g=null;
+GROUPS.forEach(function(x){if(x.id===id)g=x;});
+var key=g?id:(pages[id]?id:"home");
+app.innerHTML=g?pages.group(g):pages[key]();
+document.title=(g?g.name:T[key])+" | "+SITE.name+" цэцэрлэг";
+document.querySelectorAll("#nav a").forEach(function(a){
+a.classList.toggle("on",a.dataset.p===key);
+});
+SECTIONS.forEach(function(s){
+var inS=s.items.some(function(it){return it[0]===key;});
+var el=document.getElementById(s.id);
+var b=document.querySelector('button[data-s="'+s.id+'"]');
+if(inS){el.classList.add("open");b.setAttribute("aria-expanded","true");}
+b.classList.toggle("on",inS);
+});
+drawer(false);
+window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+</script>
 </body>
 </html>
