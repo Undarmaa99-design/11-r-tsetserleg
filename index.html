@@ -13,11 +13,6 @@
   --head:"Comfortaa","Trebuchet MS",Arial,sans-serif;--body:"Nunito","Segoe UI",Arial,sans-serif;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#101922;--surface:#172430;--ink:#e7edf3;--muted:#98a7b5;--line:#2a3846;
-  --side:#0d1b2b;--gold-soft:#3d3318;--blue-soft:#1c2f44;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101922;--surface:#172430;--ink:#e7edf3;--muted:#98a7b5;--line:#2a3846;
-  --side:#0d1b2b;--gold-soft:#3d3318;--blue-soft:#1c2f44;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--side);z-index:60}
@@ -94,6 +89,37 @@ a.card:hover{border-color:var(--navy);border-top-color:var(--gold);box-shadow:0 
 .contact dd{font-weight:700}
 .contact a{color:var(--gold)}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:0 22px 30px}
+.gtext{color:var(--muted);margin:-8px 0 22px;max-width:46em}
+.board{background:var(--gold-soft);border:2px solid var(--gold);border-radius:16px;padding:30px 18px 36px}
+.tchr{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
+.tp{width:200px;text-align:center}
+.kids{display:flex;flex-wrap:wrap;gap:22px 16px;justify-content:center}
+.kid{width:136px}
+.fr{background:#fffdf6;padding:7px;border:4px double var(--gold);box-shadow:0 6px 16px #0003}
+.fr.big{border-width:5px}
+.fr .ph{aspect-ratio:3/4}
+.nm{margin-top:9px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font:700 13px/1.3 var(--body);text-align:center;color:var(--ink)}
+.nm small{display:block;color:var(--gold);font-weight:800;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.bt{font-family:var(--head);font-size:20px;color:var(--ink);text-align:center;margin:30px 0 22px}
+.r0{transform:rotate(1.6deg)}.r1{transform:rotate(-1.8deg)}.r2{transform:rotate(1deg)}.r3{transform:rotate(-1deg)}
+.vids{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.vids video,.vids iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+@media(max-width:560px){.kid{width:calc(50% - 14px)}.tp{width:150px}.vids{grid-template-columns:1fr}}
+.hero2 .in{position:relative;z-index:2;padding:44px 34px 36px;max-width:640px}
+.tag{display:inline-block;background:linear-gradient(90deg,#f7d56a,#e0a526);color:#17304f;font-weight:800;font-size:14px;padding:6px 16px;border-radius:30px;box-shadow:0 0 18px #f7d56a88}
+.hero2 h1{font-family:var(--head);font-size:clamp(28px,4.8vw,48px);line-height:1.2;margin:14px 0 12px;color:#fff;text-shadow:0 2px 14px #0008}
+.shine{background:linear-gradient(100deg,#f7d56a 20%,#fff 45%,#f7d56a 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shine 3.5s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.hero2 p{color:#ffffffdd;max-width:34em}
+.lights{position:absolute;z-index:3;top:0;left:0;right:0;height:30px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 8px;background:linear-gradient(#0006,transparent)}
+.lights span{width:11px;height:15px;border-radius:50% 50% 55% 55%;margin-top:6px;box-shadow:0 0 12px 4px currentColor;animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35;transform:scale(.85)}}
+.fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fl{position:absolute;top:-24px;font-style:normal;color:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,560px)}}
+.st{position:absolute;font-style:normal;color:#ffe9a0;font-size:16px;text-shadow:0 0 10px #ffd24a;animation:tw 2.4s ease-in-out infinite}
+@media(max-width:560px){.hero2{min-height:400px}.hero2 .in{padding:40px 20px 26px}}
+@media(prefers-reduced-motion:reduce){.fl,.lights span,.st,.shine{animation:none}}
 @media(max-width:900px){
   .layout{grid-template-columns:1fr}
   .topbar{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:40;align-items:center;justify-content:space-between;background:var(--side);color:#fff;padding:10px 16px}
@@ -109,6 +135,50 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 22px 30px}
 }
 @media(max-width:560px){body{font-size:16px}.cards,.cards.two,.groups,.gallery{grid-template-columns:1fr}.person{flex-direction:column;text-align:center}.contact{padding:26px 20px}}
 @media(prefers-reduced-motion:reduce){.side{transition:none}}
+
+/* ===== Үлгэрийн орон: гэгээлэг, гялалзсан ===== */
+:root{--hero:url("images/hero.jpg");--side:#fdf3ff;--gold-soft:#fff3c9;--blue-soft:#e9f1ff}
+body{background:radial-gradient(700px 480px at 8% 0%,#ffe0f3cc,transparent),radial-gradient(800px 520px at 100% 15%,#d3e6ffd9,transparent),radial-gradient(700px 480px at 45% 100%,#fff0b3b3,transparent),linear-gradient(165deg,#fff4fb,#eaf3ff 45%,#effcf6 75%,#fff8df) fixed}
+body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.8;animation:glit 3.6s ease-in-out infinite alternate;
+ background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2.5px 2.5px at 95px 120px,#f2bd45,transparent),radial-gradient(3px 3px at 165px 60px,#fff,transparent),radial-gradient(2px 2px at 235px 175px,#ff9ad2,transparent),radial-gradient(2px 2px at 60px 190px,#9cc3ff,transparent);background-size:270px 230px}
+@keyframes glit{from{opacity:.25}to{opacity:.95}}
+.layout{position:relative;z-index:1}
+.side{background:linear-gradient(180deg,#fff6fd 0%,#eaf2ff 55%,#fff7dc 100%);color:#1d3557;box-shadow:6px 0 30px #b9c7ee55}
+.brand{border-bottom:1px solid #1d355722}
+.brand small{color:#5b6a85}
+.side a.i,.side button.i{color:#1d3557}
+.side a.i:hover,.side button.i:hover{background:#ffffffb8}
+.side .on,.sub a.on{background:linear-gradient(90deg,#ffe08a,#f7b8dc);color:#1d3557}
+.side button.on{background:#ffffffd0;color:#1d3557}
+.sub{border-left:2px solid #e0a52666}
+.sub a{color:#34507a}
+.sub a:hover{background:#ffffffb8}
+.side .foot{color:#6b7a95}
+.topbar{background:linear-gradient(90deg,#fff1fb,#e8f1ff);color:#1d3557}
+.topbar button{background:#fff;color:#1d3557;box-shadow:0 2px 8px #0001}
+.hero2{position:relative;min-height:470px;display:flex;align-items:center;color:#1d3557}
+.hero2::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff7fdf2 0%,#fff7fdb8 34%,#fff7fd00 68%),var(--hero) center/cover;-webkit-mask-image:radial-gradient(ellipse 76% 74% at 56% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 76% 74% at 56% 50%,#000 50%,transparent 100%)}
+.hero2 .in{position:relative;z-index:2;max-width:560px;padding:50px 34px}
+.hero2 h1{color:#1d3557;text-shadow:0 0 18px #fff,0 0 6px #fff}
+.hero2 p{color:#2c4166;font-weight:600;text-shadow:0 0 10px #fff}
+.shine{background:linear-gradient(100deg,#e0a526 15%,#ff6fb5 45%,#e0a526 75%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.tag{background:linear-gradient(90deg,#ffe08a,#ffb3dc);color:#1d3557;box-shadow:0 0 18px #ffc9ec}
+.lights{background:none}
+.fl{color:#fff;text-shadow:0 0 5px #7aa7ff,0 0 10px #c3a6ff}
+.ph{background:repeating-linear-gradient(135deg,#ffeefa 0 12px,#eef4ff 12px 24px)}
+.board{background:linear-gradient(180deg,#ffffffb3,#fff6d98c);border:0;border-radius:30px;box-shadow:0 10px 40px #e9b8dc66}
+.fr{position:relative;border:0;padding:8px;border-radius:68px 68px 14px 14px;background:linear-gradient(135deg,#fff1a8,#e8b64a 25%,#fff6c4 50%,#d99a2b 75%,#ffe9a0) 0 0/220% 220%;box-shadow:0 8px 20px #c79a3a55;animation:gold 7s linear infinite}
+@keyframes gold{to{background-position:220% 220%}}
+.fr::after{content:"✦";position:absolute;top:-13px;left:50%;transform:translateX(-50%);color:#ff7fc2;font-size:20px;text-shadow:0 0 8px #fff,0 0 12px #ffd2ee}
+.fr .ph{border:3px solid #fff;border-radius:60px 60px 8px 8px}
+.fr.big{padding:10px;border-radius:100px 100px 16px 16px}
+.fr.big .ph{border-radius:90px 90px 10px 10px}
+.nm{background:linear-gradient(#fff,#fff0fa);border:2px solid #e8b94a;border-radius:20px;color:#1d3557;box-shadow:0 3px 8px #e8b94a44}
+.contact{background:linear-gradient(135deg,#ffe0f2,#d9e8ff 60%,#fff1bb);color:#1d3557}
+.contact dt{opacity:.75}
+.contact a{color:#b5760c}
+@media(max-width:700px){.hero2{align-items:flex-start;min-height:430px}.hero2::before{background:linear-gradient(180deg,#fff7fdf5 0%,#fff7fdc4 55%,#fff7fd30 100%),var(--hero) center/cover}.hero2 .in{padding:34px 16px}}
+@media(prefers-reduced-motion:reduce){body::after,.fr{animation:none}}
 </style>
 </head>
 <body>
@@ -117,7 +187,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 22px 30px}
 <div class="scrim" id="scrim"></div>
 <aside class="side" id="side">
   <a class="brand" href="#home">
-    <svg viewBox="0 0 44 44" aria-hidden="true"><g stroke="#e0a526" stroke-width="3" stroke-linecap="round"><path d="M22 4v5M8 10l3.5 3.5M36 10l-3.5 3.5M3 24h5M36 24h5"/></g><path d="M11 30a11 11 0 0 1 22 0z" fill="#e0a526"/><path d="M4 33h36" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><g stroke="#e0a526" stroke-width="3" stroke-linecap="round"><path d="M22 4v5M8 10l3.5 3.5M36 10l-3.5 3.5M3 24h5M36 24h5"/></g><path d="M11 30a11 11 0 0 1 22 0z" fill="#e0a526"/><path d="M4 33h36" stroke="#1d3557" stroke-width="3" stroke-linecap="round"/></svg>
     <span><b>Ургах наран</b><small>11 дүгээр цэцэрлэг</small></span>
   </a>
   <nav id="nav"></nav>
@@ -139,15 +209,19 @@ var SITE = {
   facebook: ""   // Facebook хаяг байвал энд бичнэ
 };
 
-/* Бүлгүүд. Зураг: images/group-a.jpg ... Багшийн зураг: images/teacher-a.jpg ... */
+/* Бүлгүүд.
+   kids: хүүхдийн тоо. names: хүүхдүүдийн овог нэрийг таслалаар тусгаарлан бичнэ (зурагтай ижил дарааллаар).
+   videos: бичлэгийн жагсаалт. YouTube бол видеоны ID (жишээ нь "dQw4w9WgXcQ"), өөрийн файл бол "images/group-a/video.mp4".
+   Зураг: бүлгийн гол зураг images/group-a.jpg, багш images/teacher-a.jpg, туслах багш images/helper-a.jpg,
+   хүүхдүүд images/group-a/1.jpg, 2.jpg, 3.jpg ... */
 var GROUPS = [
-  {id:"group-a", name:"Бэлтгэл А бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:"—", text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
-  {id:"group-b", name:"Бэлтгэл Б бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:"—", text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
-  {id:"group-senior", name:"Ахлах бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:"—", text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
-  {id:"group-middle", name:"Дунд бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:"—", text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
-  {id:"group-small", name:"Бага бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:"—", text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
-  {id:"group-temuulel", name:"Тэмүүлэл бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:"—", text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
-  {id:"group-music", name:"Хөгжмийн анги", teacher:"Багшийн нэр", helper:"", kids:"—", text:"Ангийн товч танилцуулгыг энд бичнэ."}
+  {id:"group-a", name:"Бэлтгэл А бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:34, names:"", videos:[], text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
+  {id:"group-b", name:"Бэлтгэл Б бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:24, names:"", videos:[], text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
+  {id:"group-senior", name:"Ахлах бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:31, names:"", videos:[], text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
+  {id:"group-middle", name:"Дунд бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:38, names:"", videos:[], text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
+  {id:"group-small", name:"Бага бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:32, names:"", videos:[], text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
+  {id:"group-temuulel", name:"Тэмүүлэл бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:12, names:"", videos:[], text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
+  {id:"group-music", name:"Хөгжмийн анги", teacher:"Багшийн нэр", helper:"", kids:26, names:"", videos:[], text:"Ангийн товч танилцуулгыг энд бичнэ."}
 ];
 
 /* Ажилчид. Мөр нэмэх бол өөр нэг мөрийг хуулж, нэр, зургийг нь солино. */
@@ -168,17 +242,11 @@ function ph(src, label){
 }
 function head(t, s){ return '<div class="head"><h1>'+t+'</h1>'+(s?'<p>'+s+'</p>':'')+'</div>'; }
 
-var SUN = '<svg viewBox="0 0 400 300" role="img" aria-label="Ургаж буй наран"><rect width="400" height="300" rx="18" fill="var(--gold-soft)"/>'
- +'<g stroke="#e0a526" stroke-width="6" stroke-linecap="round"><path d="M293.6 173.5L323.1 168.3M277.8 135.5L302.4 118.2M247.5 107.7L262.5 81.8M208.3 95.4L210.9 65.5M167.5 100.7L157.2 72.5M132.8 122.8L111.6 101.6M110.7 157.5L82.5 147.3"/></g>'
- +'<circle cx="200" cy="190" r="70" fill="#e0a526"/>'
- +'<path d="M0 232Q110 192 215 226T400 214V300H0z" fill="#2c5282"/><path d="M0 262Q120 232 230 258T400 248V300H0z" fill="#17304f"/></svg>';
-
 var pages = {
   home: function(){
-    return '<div class="hero"><div><div class="eyebrow">11 ДҮГЭЭР ЦЭЦЭРЛЭГ</div>'
-    +'<h1>«'+SITE.name+'» цэцэрлэгийн хуудсанд тавтай морил</h1>'
-    +'<p>Хүүхэд бүрийг хайрлан хамгаалж, хөгжүүлэн төлөвшүүлэх эрхэм зорилготой манай цэцэрлэгийн цахим танилцуулгатай танилцана уу.</p>'
-    +'</div>'+SUN+'</div>';
+    return '<div class="hero2" id="hero"><div class="in"><span class="tag">🎄 Шинэ жилийн мэнд хүргэе!</span>'
+    +'<h1>«<span class="shine">'+SITE.name+'</span>» цэцэрлэгийн хуудсанд тавтай морил</h1>'
+    +'<p>Хүүхэд бүрийг хайрлан хамгаалж, хөгжүүлэн төлөвшүүлэх эрхэм зорилготой 11 дүгээр цэцэрлэгийн цахим танилцуулгатай танилцана уу.</p></div></div>';
   },
   about: function(){
     return head("Бидний тухай","Манай цэцэрлэгийн танилцуулга")
@@ -193,13 +261,25 @@ var pages = {
     return h+'</div>';
   },
   group: function(g){
-    var info = '<div><small>Багш</small><b>'+g.teacher+'</b></div>';
-    if(g.helper) info += '<div><small>Туслах багш</small><b>'+g.helper+'</b></div>';
-    info += '<div><small>Хүүхдийн тоо</small><b>'+g.kids+'</b></div><div><small>Бүлгийн тухай</small>'+g.text+'</div>';
-    var gal = '';
-    for(var i=1;i<=3;i++) gal += ph("images/"+g.id+"-"+i+".jpg","Зураг "+i);
-    return '<a class="crumb" href="#groups">← Бүх бүлэг</a>'+head(g.name,"")
-    +'<div class="detail">'+ph("images/"+g.id+".jpg","Бүлгийн зураг")+'<div class="info">'+info+'</div></div><div class="gallery">'+gal+'</div>';
+    var key = g.id.replace("group-",""), d = "images/"+g.id+"/";
+    var names = g.names ? g.names.split(",") : [], n = Math.max(Number(g.kids)||0, names.length);
+    function who(role, name, src){
+      return '<div class="tp"><div class="fr big">'+ph(src,"Зураг")+'</div><div class="nm"><small>'+role+'</small>'+name+'</div></div>';
+    }
+    var t = who("Багш", g.teacher, "images/teacher-"+key+".jpg") + (g.helper ? who("Туслах багш", g.helper, "images/helper-"+key+".jpg") : "");
+    var k = "";
+    for(var i=1;i<=n;i++){
+      k += '<div class="kid r'+(i%4)+'"><div class="fr">'+ph(d+i+".jpg","Зураг")+'</div><div class="nm">'+((names[i-1]||"").trim()||"Овог нэр")+'</div></div>';
+    }
+    var v = "";
+    (g.videos||[]).forEach(function(x){
+      v += /\.(mp4|webm)$/i.test(x) ? '<video controls preload="metadata" src="'+x+'"></video>'
+        : '<iframe src="https://www.youtube.com/embed/'+x+'" title="Бичлэг" allowfullscreen loading="lazy"></iframe>';
+    });
+    return '<a class="crumb" href="#groups">← Бүх бүлэг</a>'+head(g.name,"Хүүхдийн тоо: "+n)
+    +'<p class="gtext">'+g.text+'</p>'
+    +'<div class="board"><div class="tchr">'+t+'</div><h2 class="bt">Манай хүүхдүүд</h2><div class="kids">'+k+'</div></div>'
+    +(v?'<div class="head" style="margin-top:34px"><h2>Бичлэг</h2></div><div class="vids">'+v+'</div>':'');
   },
   staff: function(){
     return head("Хамт олон","Хүүхэд бүрийн төлөө сэтгэл зүрхээ зориулдаг хамт олон")
@@ -223,7 +303,7 @@ var pages = {
   },
   contact: function(){
     return head("Холбоо барих","")
-    +'<div class="contact"><div><h2>Бидэнтэй холбогдоорой</h2><p style="margin-top:10px;opacity:.9">Бидэнтэй холбогдох.</p></div>'
+    +'<div class="contact"><div><h2>Бидэнтэй холбогдоорой</h2><p style="margin-top:10px;opacity:.9">Хүүхдээ манай цэцэрлэгт бүртгүүлэх болон бусад асуултаар хандана уу.</p></div>'
     +'<dl><div><dt>Хаяг</dt><dd>'+SITE.address+'</dd></div><div><dt>Утас</dt><dd>'+SITE.phone+'</dd></div>'
     +(SITE.facebook?'<div><dt>Facebook</dt><dd><a href="'+SITE.facebook+'">Хуудас руу очих</a></dd></div>':'')+'</dl></div>';
   }
@@ -253,6 +333,15 @@ function drawer(open){ side.classList.toggle("open",open); scrim.classList.toggl
 mb.onclick = function(){ drawer(!side.classList.contains("open")); };
 scrim.onclick = function(){ drawer(false); };
 
+function fx(){
+  var h = document.getElementById("hero"); if(!h) return;
+  var cols = ["#ff5d5d","#ffd24a","#4ad1ff","#7dff8a","#ff8ad8"], i, b = "", f = "", st = "";
+  for(i=0;i<18;i++) b += '<span style="background:'+cols[i%5]+';color:'+cols[i%5]+';animation-delay:'+((i%6)*0.25)+'s"></span>';
+  for(i=0;i<38;i++) f += '<i class="fl" style="left:'+(Math.random()*100)+'%;font-size:'+(8+Math.random()*14)+'px;animation-duration:'+(6+Math.random()*8)+'s;animation-delay:-'+(Math.random()*12)+'s">'+(i%3?"❄":"•")+'</i>';
+  for(i=0;i<14;i++) st += '<i class="st" style="left:'+(Math.random()*100)+'%;top:'+(12+Math.random()*60)+'%;animation-delay:'+(Math.random()*3)+'s">✦</i>';
+  h.insertAdjacentHTML("beforeend",'<div class="lights">'+b+'</div><div class="fx">'+f+st+'</div>');
+}
+
 function route(){
   var id = location.hash.slice(1) || "home", g = null;
   GROUPS.forEach(function(x){ if(x.id===id) g = x; });
@@ -266,7 +355,7 @@ function route(){
     if(inS){ el.classList.add("open"); b.setAttribute("aria-expanded","true"); }
     b.classList.toggle("on", inS);
   });
-  drawer(false); window.scrollTo(0,0);
+  fx(); drawer(false); window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", route);
 route();
