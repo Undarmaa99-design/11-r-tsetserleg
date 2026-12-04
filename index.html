@@ -156,11 +156,11 @@ body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opac
 .side .foot{color:#6b7a95}
 .topbar{background:linear-gradient(90deg,#fff1fb,#e8f1ff);color:#1d3557}
 .topbar button{background:#fff;color:#1d3557;box-shadow:0 2px 8px #0001}
-.hero2{position:relative;min-height:470px;display:flex;align-items:center;color:#1d3557}
-.hero2::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff7fdf2 0%,#fff7fdb8 34%,#fff7fd00 68%),var(--hero) center/cover;-webkit-mask-image:radial-gradient(ellipse 76% 74% at 56% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 76% 74% at 56% 50%,#000 50%,transparent 100%)}
-.hero2 .in{position:relative;z-index:2;max-width:560px;padding:50px 34px}
+.hero2{position:relative;min-height:470px;display:flex;align-items:center;justify-content:center;color:#1d3557}
+.hero2::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 62% at 50% 50%,#fff7fdf2 0%,#fff7fdc4 52%,#fff7fd00 100%),var(--hero) center/cover;-webkit-mask-image:radial-gradient(ellipse 76% 74% at 56% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 76% 74% at 56% 50%,#000 50%,transparent 100%)}
+.hero2 .in{position:relative;z-index:2;max-width:640px;margin:0 auto;text-align:center;padding:50px 34px}
 .hero2 h1{color:#1d3557;text-shadow:0 0 18px #fff,0 0 6px #fff}
-.hero2 p{color:#2c4166;font-weight:600;text-shadow:0 0 10px #fff}
+.hero2 p{color:#2c4166;font-weight:600;text-shadow:0 0 10px #fff;margin:0 auto}
 .shine{background:linear-gradient(100deg,#e0a526 15%,#ff6fb5 45%,#e0a526 75%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .tag{background:linear-gradient(90deg,#ffe08a,#ffb3dc);color:#1d3557;box-shadow:0 0 18px #ffc9ec}
 .lights{background:none}
@@ -221,18 +221,31 @@ var GROUPS = [
   {id:"group-middle", name:"Дунд бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:38, names:"", videos:[], text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
   {id:"group-small", name:"Бага бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:32, names:"", videos:[], text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
   {id:"group-temuulel", name:"Тэмүүлэл бүлэг", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:12, names:"", videos:[], text:"Бүлгийн товч танилцуулгыг энд бичнэ."},
-  {id:"group-music", name:"Хөгжмийн анги", teacher:"Багшийн нэр", helper:"", kids:26, names:"", videos:[], text:"Ангийн товч танилцуулгыг энд бичнэ."}
+  {id:"group-music", name:"Хөгжмийн анги", teacher:"Багшийн нэр", helper:"Туслах багшийн нэр", kids:26, names:"", videos:[], text:"Ангийн товч танилцуулгыг энд бичнэ."}
 ];
 
 /* Ажилчид. Мөр нэмэх бол өөр нэг мөрийг хуулж, нэр, зургийг нь солино. */
 var WORKERS = [
   {role:"Эрхлэгч", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/director.jpg"},
   {role:"Аргазүйч", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/methodist.jpg"},
+  {role:"Нягтлан бодогч", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/accountant.jpg"},
+  {role:"Нярав", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/storekeeper.jpg"},
   {role:"Эмч", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/doctor.jpg"},
   {role:"Сэтгэл зүйч", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/psychologist.jpg"},
   {role:"Тогооч", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/cook.jpg"},
+  {role:"Тогооч", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/cook-2.jpg"},
+  {role:"Туслах тогооч", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/cook-assistant.jpg"},
   {role:"Угаагч", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/laundry.jpg"},
-  {role:"Жижүүр", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/guard.jpg"}
+  {role:"Жижүүр", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/guard.jpg"},
+  {role:"Жижүүр", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/guard-2.jpg"},
+  {role:"Жижүүр", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/guard-3.jpg"},
+  {role:"Өдрийн жижүүр", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/guard-day.jpg"}
+];
+
+/* Тусгай чиглэлийн багш нар (Багш нар цэс дотор). Мөр нэмэх бол нэг мөрийг хуулж, албан тушаал, зургийг нь солино. */
+var SPECIALS = [
+  {role:"Дуу хөгжмийн багш", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/music-teacher.jpg"},
+  {role:"Биеийн тамирын багш", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/pe-teacher.jpg"}
 ];
 /* ============================ ЗАСВАРЫН ХЭСЭГ ДУУСАВ ============================ */
 
@@ -291,6 +304,10 @@ var pages = {
     GROUPS.forEach(function(g){
       var key = g.id.replace("group-","");
       h += '<div class="person">'+ph("images/teacher-"+key+".jpg","Зураг")+'<div><small>'+g.name+'</small><h3>'+g.teacher+'</h3><p>'+(g.helper?'Туслах багш: '+g.helper:'')+'</p></div></div>';
+    });
+    h += '<div class="head" style="margin:34px 0 20px"><h2>Тусгай чиглэлийн багш нар</h2></div>';
+    SPECIALS.forEach(function(p){
+      h += '<div class="person">'+ph(p.img,"Зураг")+'<div><small>'+p.role+'</small><h3>'+p.name+'</h3><p>'+p.text+'</p></div></div>';
     });
     return h;
   },
