@@ -179,6 +179,14 @@ body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opac
 .contact a{color:#b5760c}
 @media(max-width:700px){.hero2{align-items:flex-start;min-height:430px}.hero2::before{background:linear-gradient(180deg,#fff7fdf5 0%,#fff7fdc4 55%,#fff7fd30 100%),var(--hero) center/cover}.hero2 .in{padding:34px 16px}}
 @media(prefers-reduced-motion:reduce){body::after,.fr{animation:none}}
+.team{margin:0 0 26px;border-radius:16px;overflow:hidden;border:5px solid #fff;background:#fff;box-shadow:0 10px 34px #b9a6d655}
+.team img{display:block;width:100%;height:auto}
+.tph{aspect-ratio:21/8;border-radius:0}
+.intro{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:28px 32px}
+.intro h3{font-family:var(--head);font-size:20px;color:var(--navy);margin-bottom:12px}
+.intro p{line-height:1.85;margin-bottom:12px;text-align:justify}
+.intro p:last-child{margin-bottom:0}
+@media(max-width:560px){.intro{padding:22px 18px}.intro p{text-align:left}}
 </style>
 </head>
 <body>
@@ -247,6 +255,17 @@ var SPECIALS = [
   {role:"Дуу хөгжмийн багш", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/music-teacher.jpg"},
   {role:"Биеийн тамирын багш", name:"Овог нэр", text:"Товч танилцуулгыг энд оруулна", img:"images/pe-teacher.jpg"}
 ];
+
+/* Хамт олон хуудас: зураг, гарчиг, танилцуулга. Догол мөр бүрийг хашилтад хийж, таслалаар тусгаарлана. */
+var TEAM = {
+  photo: "images/team.jpg",
+  title: "Танилцуулга",
+  text: [
+    "Манай цэцэрлэг нь 2015 онд 7 бүлэгт 150 хүүхдийн хүчин чадалтай, 25 багш ажилчинтай анх ашиглалтад орсон. Энэ хичээлийн жилд Сайншанд сумын 3 болон 8 дугаар багийн 234 хүүхэд, мөн 31 багш ажилчидтай сургуулийн өмнөх боловсрол олгох үйлчилгээг явуулж байна.",
+    "Дорноговь аймагт анх удаа тус цэцэрлэг нь хөгжлийн бэрхшээлтэй бүлгийг нутгийн зөвлөлийн хөрөнгө оруулалтаар байгуулж, тусгай хэрэгцээт шаардлагатай хүүхэд багачуудыг Тэмүүлэл бүлэгтээ хамруулан тэгш хамран сургах боломжоор хангаж, сургуулийн өмнөх боловсролын хамрагдалтыг 98%-д хүргэн ажиллаж байна.",
+    "Манай цэцэрлэг нь байгууллагын менежментийг сайжруулж, аймаг орон нутагтаа тэргүүн туршлага түгээх шинэ санааг дэвшүүлэх, хүүхэд нэг бүрийн авьяас чадварыг нээн илрүүлэх, багш ажилчдын тасралтгүй хөгжих боломж нөхцөлөөр хангаж, арга зүй, хамтын ажиллагаагаар дэмжин ажиллаж байгаа нь үр дүнд хүрч байна."
+  ]
+};
 /* ============================ ЗАСВАРЫН ХЭСЭГ ДУУСАВ ============================ */
 
 var app = document.getElementById("app");
@@ -295,9 +314,11 @@ var pages = {
     +(v?'<div class="head" style="margin-top:34px"><h2>Бичлэг</h2></div><div class="vids">'+v+'</div>':'');
   },
   staff: function(){
-    return head("Хамт олон","Хүүхэд бүрийн төлөө сэтгэл зүрхээ зориулдаг хамт олон")
-    +'<div class="cards two"><a class="card" href="#teachers"><h3>Багш нар</h3><p>Бүлэг, ангийн багш, туслах багш нар</p><span class="more">Үзэх →</span></a>'
-    +'<a class="card" href="#workers"><h3>Ажилчид</h3><p>Эрхлэгч, аргазүйч, эмч, сэтгэл зүйч болон бусад</p><span class="more">Үзэх →</span></a></div>';
+    var h = head("Хамт олон","Хүүхэд бүрийн төлөө сэтгэл зүрхээ зориулдаг хамт олон");
+    h += '<figure class="team"><img src="'+TEAM.photo+'" alt="Хамт олон" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">'
+      +'<div class="ph tph" style="display:none"><i>📷</i><span>Хамт олны бөөнөөрөө авхуулсан зураг ('+TEAM.photo+')</span></div></figure>';
+    h += '<div class="intro"><h3>'+TEAM.title+'</h3>'+TEAM.text.map(function(t){return '<p>'+t+'</p>';}).join("")+'</div>';
+    return h;
   },
   teachers: function(){
     var h = '<a class="crumb" href="#staff">← Хамт олон</a>'+head("Багш нар","Бүлэг, ангийн багш нар");
