@@ -342,7 +342,7 @@ var pages = {
   },
   contact: function(){
     var tel = SITE.phone.split(",").map(function(p){ p = p.trim(); return '<a href="tel:'+p.replace(/\s/g,"")+'">'+p+'</a>'; }).join(", ");
-    var fb = SITE.facebook ? '<a href="'+SITE.facebook+'" target="_blank" rel="noopener">Facebook хуудас руу очих</a>' : 'Хуудасны холбоосыг энд оруулна';
+    var fb = SITE.facebook ? '<a href="'+SITE.facebook+'" target="_blank" rel="noopener">Facebook хуудас руу очих</a>' : 'https://www.facebook.com/Urgahnaran11tsetserleg';
     return head("Холбоо барих","")
     +'<div class="contact"><div><h2>Холбоо барих мэдээлэл</h2><p style="margin-top:10px;opacity:.9">Лавлах зүйл гарвал доорх хаяг, утас, сошиал хаягаар холбогдох боломжтой.</p></div>'
     +'<dl><div><dt>Хаяг</dt><dd>'+SITE.address+'</dd></div><div><dt>Байршил</dt><dd>'+SITE.location+'</dd></div>'
